@@ -50,7 +50,7 @@ body {
 }
 
 h1 {
-    color: #ffd166;
+    color: #6685ff;
     text-align: center;
 }
 
@@ -69,7 +69,7 @@ h1 {
 }
 
 a {
-    color: #ffd166;
+    color: #4d8bff;
 }
 </style>
 </head>

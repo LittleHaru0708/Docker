@@ -42,5 +42,5 @@ function page_header(string $title): void {
 }
 
 function page_footer(): void {
-    echo '</main><footer>FANTASY QUEST - PHP / MySQL</footer></body></html>';
+    echo '</main><footer> GachaFantasy - PHP / MySQL</footer></body></html>';
 }
