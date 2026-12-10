@@ -1,0 +1,13 @@
+起動方法
+1. Docker Desktopを起動する
+2. このフォルダでターミナルを開く
+3. docker compose up -d --build
+4. ブラウザで http://localhost:8080 を開く
+
+初回登録後、1,000ジェムと初期キャラクター1体が付与されます。
+ランキングは毎日0:00に自動更新されます。
+手動実行: docker compose exec ranking-cron php /var/www/html/cron/update_ranking.php
+
+DBを初期化し直す場合（DB内のデータはすべて消えます）:
+docker compose down -v
+docker compose up -d --build

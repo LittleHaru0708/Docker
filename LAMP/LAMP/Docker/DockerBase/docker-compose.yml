@@ -1,28 +1,60 @@
 services:
-  working:
-    build: ./working
-    volumes:
-      - ./storage:/storage
-    command: ["tail", "-f", "/dev/null"]
-
-  mysql:
-    build: ./mysql
-    volumes:
-      - ./sql:/root/sql
-      - db_data:/var/lib/mysql
+  db:
+    image: mysql:8.0
+    container_name: game_db
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: 'p@ssword'
-
-  php:
-    build: ./php
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: game_db
+      TZ: Asia/Tokyo
     volumes:
-      - ./htdocs:/var/www/html
+      - db_data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: ./php
+    container_name: game_web
     restart: always
     ports:
-      - "80:80"
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: game_db
+      DB_USER: root
+      DB_PASS: rootpassword
+      TZ: Asia/Tokyo
+    volumes:
+      - ./htdocs:/var/www/html
     depends_on:
-      - mysql
+      db:
+        condition: service_healthy
+
+  ranking-cron:
+    build: ./php
+    container_name: game_ranking_cron
+    restart: always
+    environment:
+      DB_HOST: db
+      DB_NAME: game_db
+      DB_USER: root
+      DB_PASS: rootpassword
+      TZ: Asia/Tokyo
+    volumes:
+      - ./htdocs:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "echo '0 0 * * * root php /var/www/html/cron/update_ranking.php >> /var/log/cron.log 2>&1' > /etc/cron.d/ranking
+      && chmod 0644 /etc/cron.d/ranking
+      && touch /var/log/cron.log
+      && cron -f"
 
 volumes:
-    db_data: {}
+  db_data:

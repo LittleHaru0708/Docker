@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+body{margin:0;background:#111827;color:#f8fafc;font-family:Arial,"Noto Sans JP",sans-serif}
+header{background:#1f2937;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:bold;color:#fbbf24;text-decoration:none}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+a{color:#fbbf24}
+nav a{text-decoration:none;color:#e5e7eb}
+main{max-width:950px;margin:30px auto;padding:0 16px;min-height:70vh}
+footer{text-align:center;padding:24px;color:#9ca3af}
+.panel,.card{background:#1f2937;border:1px solid #374151;border-radius:12px;padding:20px;margin:16px 0}
+h1,h2{color:#fbbf24}
+input,select{padding:11px;border-radius:7px;border:1px solid #6b7280;background:#111827;color:white;max-width:100%}
+button,.button{display:inline-block;padding:11px 18px;border:0;border-radius:8px;background:#f59e0b;color:#111827;font-weight:bold;text-decoration:none;cursor:pointer}
+button:hover,.button:hover{background:#fcd34d}
+form{display:grid;gap:12px;max-width:460px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.muted{color:#9ca3af}.error{color:#f87171}.success{color:#86efac}
+.stat{font-size:22px;font-weight:bold}
+table{width:100%;border-collapse:collapse;background:#1f2937}
+th,td{padding:12px;border-bottom:1px solid #374151;text-align:left}
+.badge{display:inline-block;padding:4px 8px;background:#374151;border-radius:20px}
