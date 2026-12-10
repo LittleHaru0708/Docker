@@ -3,7 +3,7 @@ require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/includes/functions.php';
 if (empty($_SESSION['user_id'])) {
     page_header('トップ');
-    echo '<section class="panel"><h1>FANTASY QUEST</h1><p>キャラクターを集め、チームを編成してバトルに挑戦しよう。</p>';
+    echo '<section class="panel"><h1>Gacha Fantasy</h1><p>キャラクターを集め、チームを編成してバトルに挑戦しよう。</p>';
     echo '<a class="button" href="register.php">新規登録</a> <a class="button" href="login.php">ログイン</a></section>';
     page_footer();
     exit;

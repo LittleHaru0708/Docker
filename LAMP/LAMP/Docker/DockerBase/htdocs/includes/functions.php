@@ -33,7 +33,7 @@ function page_header(string $title): void {
     echo '<!doctype html><html lang="ja"><head><meta charset="utf-8">';
     echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
     echo '<title>' . h($title) . '</title><link rel="stylesheet" href="style.css">';
-    echo '</head><body><header><a class="brand" href="index.php">FANTASY QUEST</a>';
+    echo '</head><body><header><a class="brand" href="index.php">Gacha Fantasy</a>';
     echo '<nav><a href="gacha.php">ガチャ</a><a href="characters.php">所持キャラ</a>';
     echo '<a href="team.php">チーム編成</a><a href="battle.php">バトル</a>';
     echo '<a href="ranking.php">ランキング</a>';
@@ -42,5 +42,5 @@ function page_header(string $title): void {
 }
 
 function page_footer(): void {
-    echo '</main><footer> GachaFantasy - PHP / MySQL</footer></body></html>';
+    echo '</main><footer>Gacha Fantasy - PHP / MySQL</footer></body></html>';
 }
